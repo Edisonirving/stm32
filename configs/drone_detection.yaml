@@ -1,0 +1,6 @@
+path: data/yolo_drone_detection
+train: train/images
+val: valid/images
+test: test/images
+names:
+  0: drone

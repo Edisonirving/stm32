@@ -1,0 +1,17 @@
+{
+  "classes": [
+    "drone",
+    "no_drone"
+  ],
+  "class_map": {
+    "DJI Mavic 2 Enterprise": "drone",
+    "DJI Mavic Air": "drone",
+    "DJI Phantom 4": "drone",
+    "No drone": "no_drone",
+    "consumer_camera_drone": "drone",
+    "fpv_drone": "drone",
+    "selfie_drone": "drone",
+    "enterprise_drone": "drone",
+    "cargo_drone": "drone"
+  }
+}

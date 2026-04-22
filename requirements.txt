@@ -1,0 +1,9 @@
+torch
+torchvision
+onnx
+onnxruntime
+onnxscript
+opencv-python
+ultralytics
+numpy
+Pillow

@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Tool caches
+.ultralytics/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and training artifacts
+data/
+outputs/
+
+# Large model and export artifacts
+*.pt
+*.onnx
+*.engine
+*.tflite
+*.zip
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
