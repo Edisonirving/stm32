@@ -74,6 +74,43 @@
 
 这是当前项目里最推荐的实时识别入口。
 
+### 3.1.1 如果你最新训练结果保存在外部目录 `airneg_tune-2`
+
+如果你新跑的 `epoch-30` 结果保存在：
+
+- `C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2`
+
+那你可以直接用这个目录下的 `weights\best.pt` 运行，而不需要先把文件拷回当前工程。
+
+实时识别：
+
+```powershell
+cd "C:\Users\18212\Desktop\ST比赛"
+.\run_yolo_camera.cmd --weights outputs\yolo_detect\airneg_tune-2\weights\best.pt --cls-onnx outputs\binary_cls_airneg\drone_no_drone.onnx --cls-labels outputs\binary_cls_airneg\labels.json --conf 0.45 --cls-threshold 0.7 --stable-frames 3 --release-frames 4 --min-box-area-ratio 0.0025
+```
+
+单图检测：
+
+```powershell
+.\run_yolo_predict.cmd --source "你的图片路径.jpg" --weights "C:\Users\18212\Desktop\ST比赛\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --conf 0.45
+```
+
+导出 ONNX：
+
+```powershell
+.\run_yolo_export.cmd --weights "C:\Users\18212\Desktop\ST比赛\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --imgsz 640
+```
+
+导出完成后，ONNX 一般会在：
+
+- `C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2\weights\best.onnx`
+
+说明：
+
+- 平时直接运行，优先用 `best.pt`
+- 如果你想继续接着训练，再考虑 `last.pt`
+- 这版 `airneg_tune-2` 目前是你个人新训练出的外部结果，不自动替换仓库里默认推荐的 `airneg_tune`
+
 ### 3.2 如果你只想检测一张图片
 
 推荐用：
@@ -130,7 +167,9 @@ YOLO 加入空中干扰负样本后的继续训练：
 
 ```powershell
 .\run_download_air_negatives.cmd --output data\air_negatives_raw --per-class 24 --timeout 30
+
 .\run_prepare_detection.cmd --source data\yolo_drone_detection --background-dir data\cls_dataset_binary --extra-negative-dir data\air_negatives_raw --output data\yolo_drone_detection_airneg --train-hard-negatives-per-image 1 --background-crops-per-image 3 --min-crop-size 160
+
 .\run_yolo_train.cmd --data data\yolo_drone_detection_airneg\data.yaml --model outputs\yolo_detect\robust_hardneg-2\weights\best.pt --epochs 5 --imgsz 640 --batch 8 --project outputs\yolo_detect --name airneg_tune --device cpu --workers 0
 ```
 
@@ -328,10 +367,28 @@ cd "C:\Users\18212\Desktop\ST比赛"
 .\run_yolo_camera.cmd --weights outputs\yolo_detect\airneg_tune\weights\best.pt --cls-onnx outputs\binary_cls_airneg\drone_no_drone.onnx --cls-labels outputs\binary_cls_airneg\labels.json --conf 0.45 --cls-threshold 0.7 --stable-frames 3 --release-frames 4 --min-box-area-ratio 0.0025
 ```
 
+如果你要运行自己新训练在外部目录的 `airneg_tune-2`：
+
+```powershell
+.\run_yolo_camera.cmd --weights "C:\Users\18212\Desktop\ST比赛\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --cls-onnx outputs\binary_cls_airneg\drone_no_drone.onnx --cls-labels outputs\binary_cls_airneg\labels.json --conf 0.45 --cls-threshold 0.7 --stable-frames 3 --release-frames 4 --min-box-area-ratio 0.0025
+```
+
 单图检测：
 
 ```powershell
 .\run_yolo_predict.cmd --source "你的图片路径.jpg" --weights outputs\yolo_detect\airneg_tune\weights\best.pt --conf 0.45
+```
+
+如果你要检测 `airneg_tune-2`：
+
+```powershell
+.\run_yolo_predict.cmd --source "你的图片路径.jpg" --weights "C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --conf 0.45
+```
+
+导出 `airneg_tune-2` 的 ONNX：
+
+```powershell
+.\run_yolo_export.cmd --weights "C:\Users\18212\Desktop\ST比赛\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --imgsz 640
 ```
 
 二分类实时识别：

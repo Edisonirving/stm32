@@ -15,15 +15,6 @@
 - 尽量降低误报
 - 便于继续扩充数据和迭代训练
 
-## 2. 已删除的旧方案
-
-第一版四分类模型及其相关流程已经删除，不再作为当前项目主线。删除的原因是：
-
-- 只能识别非常有限的 3 个具体机型
-- 泛化能力不足
-- 不适合真实实时场景
-- 会影响后续工程结构清晰度
-
 ## 3. 当前保留的主线方案
 
 当前项目实际使用的是下面这套方案：
@@ -176,11 +167,38 @@ cd "C:\Users\18212\Desktop\ST比赛"
 .\run_yolo_camera.cmd --weights outputs\yolo_detect\airneg_tune\weights\best.pt --cls-onnx outputs\binary_cls_airneg\drone_no_drone.onnx --cls-labels outputs\binary_cls_airneg\labels.json --conf 0.45 --cls-threshold 0.7 --stable-frames 3 --release-frames 4 --min-box-area-ratio 0.0025
 ```
 
+如果你后续自己又训练出了新的 YOLO 权重，并且结果保存在外部目录，例如：
+
+- `C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2`
+
+那么当前工程也可以直接调用这个外部 `best.pt`：
+
+```powershell
+cd "C:\Users\18212\Desktop\ST比赛"
+.\run_yolo_camera.cmd --weights "C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --cls-onnx outputs\binary_cls_airneg\drone_no_drone.onnx --cls-labels outputs\binary_cls_airneg\labels.json --conf 0.45 --cls-threshold 0.7 --stable-frames 3 --release-frames 4 --min-box-area-ratio 0.0025
+```
+
 单图检测命令：
 
 ```powershell
 .\run_yolo_predict.cmd --source "你的图片路径.jpg" --weights outputs\yolo_detect\airneg_tune\weights\best.pt --conf 0.45
 ```
+
+如果你要运行外部目录里的 `airneg_tune-2`：
+
+```powershell
+.\run_yolo_predict.cmd --source "你的图片路径.jpg" --weights "C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --conf 0.45
+```
+
+导出这版模型的 ONNX：
+
+```powershell
+.\run_yolo_export.cmd --weights "C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2\weights\best.pt" --imgsz 640
+```
+
+导出完成后，文件通常会出现在：
+
+- `C:\Users\18212\Desktop\ST\outputs\yolo_detect\airneg_tune-2\weights\best.onnx`
 
 如果只想跑简单的二分类实时版：
 

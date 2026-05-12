@@ -14,6 +14,8 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+tflite_calib_*/
+*_calibration/
 
 # Local data and training artifacts
 data/
